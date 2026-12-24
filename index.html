@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anirudh — Freelance Web Developer | SaaS &amp; 3D Websites</title>
+  <meta
+    name="description"
+    content="Portfolio of Anirudh — freelance web developer building modern business websites, interactive 3D web experiences, AI SaaS platforms, and data dashboards."
+  />
+  <meta property="og:title" content="Anirudh — Freelance Web Developer | SaaS &amp; 3D Websites" />
+  <meta
+    property="og:description"
+    content="Interactive 3D websites, UI/UX redesigns, and full-stack SaaS products built to attract clients and scale businesses."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#050609" />
+
+  <!-- Optional webfont enhancement with seamless system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       Floating Navigation Bar
+       ======================================================================== -->
+  <header class="site-header">
+    <nav class="nav-shell" id="navShell" aria-label="Primary">
+      <a href="#top" class="brand" aria-label="Anirudh Home">
+        <span class="brand-mark">A</span>
+        <span>ANIRUDH</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#craft">3D Lab</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#experience">Experience</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Start a Project</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#work">Selected Work</a>
+      <a href="#services">Services</a>
+      <a href="#craft">Interactive 3D Lab</a>
+      <a href="#process">Process</a>
+      <a href="#experience">Experience &amp; Skills</a>
+      <a href="#contact">Start a Project</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         Hero Section + Real-Time Interactive 3D Stage
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>Available for Freelance · Remote Worldwide</span>
+          </div>
+
+          <h1 class="hero-title">
+            Building <span class="accent-text">3D websites</span> &amp; modern SaaS that win clients.
+          </h1>
+
+          <p class="hero-subtitle">
+            I’m <strong>Anirudh</strong> — a freelance web developer crafting high-converting
+            business websites, interactive 3D web experiences, and full-stack SaaS products
+            with sharp UI/UX precision.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">
+              <span>View Selected Work</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn-ghost" data-copy-email>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <strong>2 Years</strong>
+              <span>Website Development</span>
+            </div>
+            <div class="hero-meta-item">
+              <strong>1 Year</strong>
+              <span>3D Websites &amp; UI/UX</span>
+            </div>
+            <div class="hero-meta-item">
+              <strong>6+ Live Products</strong>
+              <span>Web, AI SaaS &amp; LMS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Sculpture Stage -->
+        <div class="hero-stage" aria-label="Interactive 3D showcase">
+          <div class="stage-glow" aria-hidden="true"></div>
+
+          <div class="stage-float stage-float-top">
+            <strong>REAL-TIME 3D</strong>
+            <span>Interactive Viewport</span>
+          </div>
+
+          <canvas id="heroCanvas" aria-label="Draggable 3D geometric sculpture"></canvas>
+
+          <div class="stage-float stage-float-bottom">
+            <strong>UI / UX CRAFT</strong>
+            <span>60 FPS · Responsive</span>
+          </div>
+
+          <div class="stage-controls" role="group" aria-label="Switch 3D geometry">
+            <button type="button" class="shape-btn active" data-shape="torus">Torus Knot</button>
+            <button type="button" class="shape-btn" data-shape="crystal">Crystal</button>
+            <button type="button" class="shape-btn" data-shape="lattice">Lattice</button>
+          </div>
+
+          <span class="stage-hint">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" />
+            </svg>
+            Drag sculpture to orbit · scroll to shift depth
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Selected Work Section
+         ====================================================================== -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">Selected Work</div>
+            <h2 class="section-title">Shipped products &amp;<br />client-ready builds.</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all">All Work</button>
+            <button type="button" class="filter-btn" data-filter="web">Business Web</button>
+            <button type="button" class="filter-btn" data-filter="saas">AI SaaS</button>
+            <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack</button>
+          </div>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Project 01: Artikel Inox -->
+          <article class="glass-card tilt-card project-card reveal" data-category="web">
+            <div class="project-media">
+              <div class="media-chrome">
+                <span class="chrome-dots"><span></span><span></span><span></span></span>
+                <span>redesign.artikelinox.com</span>
+                <span>LIVE</span>
+              </div>
+              <div class="media-viewport">
+                <img
+                  id="artikelImg"
+                  src="assets/artikel-inox.svg"
+                  alt="Minimalist 3D studio showcase of stainless steel commercial kitchen equipment"
+                />
+                <span class="media-overlay-badge">Solo Build · Redesign</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-index">01</span>
+                <span class="project-type-badge">Solo Build · Business Website</span>
+              </div>
+
+              <h3 class="project-title">Artikel Inox Website Redesign</h3>
+
+              <p class="project-summary">
+                Designed and built a modern, responsive website end-to-end for a stainless steel
+                commercial kitchen equipment company. Focused on clean visual hierarchy, product
+                clarity, and a trustworthy industrial brand presence across desktop and mobile.
+              </p>
+
+              <div class="tag-list">
+                <span class="tag">Solo Build</span>
+                <span class="tag">UI/UX Redesign</span>
+                <span class="tag">Responsive Layout</span>
+                <span class="tag">HTML5 &amp; CSS3</span>
+              </div>
+
+              <div class="project-links">
+                <a
+                  href="https://redesign.artikelinox.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  <span>Visit Live Site</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="#contact" class="btn-link">
+                  <span>Request a similar redesign</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: Astra AI Product Suite -->
+          <article class="glass-card project-card reverse reveal" data-category="saas fullstack">
+            <div class="project-media">
+              <div class="media-chrome">
+                <span class="chrome-dots"><span></span><span></span><span></span></span>
+                <span id="suiteBrowserUrl">astraflow.theastraai.com</span>
+                <span>SUITE</span>
+              </div>
+              <div class="media-viewport">
+                <img
+                  src="assets/astra-suite.jpg"
+                  alt="Isometric 3D frosted glass representation of the four-product Astra AI SaaS ecosystem"
+                />
+                <span class="media-overlay-badge">4 Interconnected SaaS Apps</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-index">02</span>
+                <span class="project-type-badge">Team Development · Sanna Innovations</span>
+              </div>
+
+              <h3 class="project-title">Astra AI Product Suite</h3>
+
+              <p class="project-summary">
+                Contributed to a multi-product AI SaaS ecosystem covering automated social
+                publishing, algorithmic trading, paid ad campaigns, and CRM pipeline management.
+                Select any module below to explore live products:
+              </p>
+
+              <!-- Interactive 4-Product Suite Switcher -->
+              <div class="suite-switcher" role="tablist" aria-label="Astra AI Suite modules">
+                <button type="button" class="suite-tab active" data-product="flow" role="tab" aria-selected="true">
+                  <span>Astra Flow AI</span>
+                  <span class="dot"></span>
+                </button>
+                <button type="button" class="suite-tab" data-product="quant" role="tab" aria-selected="false">
+                  <span>Astra Quant AI</span>
+                  <span class="dot"></span>
+                </button>
+                <button type="button" class="suite-tab" data-product="ads" role="tab" aria-selected="false">
+                  <span>Astra Ads AI</span>
+                  <span class="dot"></span>
+                </button>
+                <button type="button" class="suite-tab" data-product="crm" role="tab" aria-selected="false">
+                  <span>Astra CRM</span>
+                  <span class="dot"></span>
+                </button>
+              </div>
+
+              <div class="suite-detail-panel" aria-live="polite">
+                <h4>
+                  <span id="suiteTitle">Astra Flow AI</span>
+                  <span class="tag" id="suiteBadge">Content Automation</span>
+                </h4>
+                <p id="suiteDesc">
+                  AI-powered social media content generation and publishing workspace built to
+                  streamline brand scheduling and multi-channel creative output.
+                </p>
+              </div>
+
+              <div class="project-links">
+                <a
+                  id="suiteLink"
+                  href="https://astraflow.theastraai.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  <span>Open Astra Flow AI</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a
+                  href="https://theastraai.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-link"
+                >
+                  <span>Main Suite Portal</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03: SannaLMS Master Portal -->
+          <article class="glass-card tilt-card project-card reveal" data-category="fullstack saas">
+            <div class="project-media">
+              <div class="media-chrome">
+                <span class="chrome-dots"><span></span><span></span><span></span></span>
+                <span>sannalms.sannainnovations.com</span>
+                <span>LIVE</span>
+              </div>
+              <div class="media-viewport">
+                <img
+                  src="assets/sannalms.jpg"
+                  alt="3D smoked glass UI panels showing progress arcs and connected sync nodes for SannaLMS Master Portal"
+                />
+                <span class="media-overlay-badge">Full-Stack Portal</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-index">03</span>
+                <span class="project-type-badge">Full-Stack · EdTech SaaS</span>
+              </div>
+
+              <h3 class="project-title">SannaLMS Master Portal</h3>
+
+              <p class="project-summary">
+                Built core full-stack features powering a complete learning management portal —
+                combining interactive course creation, automated SCORM package parsing, live
+                classrooms, real-time messaging, and smart QR/GPS attendance verification.
+              </p>
+
+              <div class="tag-list">
+                <span class="tag">Course Builder</span>
+                <span class="tag">SCORM Parsing</span>
+                <span class="tag">Real-Time Chat</span>
+                <span class="tag">Live Classes</span>
+                <span class="tag">QR / GPS Attendance</span>
+              </div>
+
+              <div class="project-links">
+                <a
+                  href="https://sannalms.sannainnovations.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  <span>Visit Master Portal</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="#contact" class="btn-link">
+                  <span>Build a custom portal</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Services Section
+         ====================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">Services</div>
+            <h2 class="section-title">What I build for<br />ambitious clients.</h2>
+          </div>
+          <p class="section-desc">
+            From sharp landing pages and 3D brand showcases to database-backed SaaS portals —
+            designed for speed, clarity, and real business results.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="glass-card tilt-card service-card reveal">
+            <div class="service-top">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M3 10h18M9 4v6" />
+                </svg>
+              </div>
+              <span class="service-num">01</span>
+            </div>
+            <h3>Business Websites &amp; Redesigns</h3>
+            <p>
+              Modern, responsive company websites and landing pages engineered to turn visitors
+              into inquiries — fast, accessible, and crisp across every screen size.
+            </p>
+            <ul class="service-deliverables">
+              <li>UI/UX Redesign</li>
+              <li>Landing Pages</li>
+              <li>Mobile-First</li>
+            </ul>
+          </div>
+
+          <div class="glass-card tilt-card service-card reveal">
+            <div class="service-top">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2l9 5v10l-9 5-9-5V7l9-5z" />
+                  <path d="M12 22V12M21 7l-9 5-9-5" />
+                </svg>
+              </div>
+              <span class="service-num">02</span>
+            </div>
+            <h3>Interactive 3D Websites</h3>
+            <p>
+              Memorable visual web experiences with smooth real-time 3D geometry, interactive
+              orbit depth, lighting polish, and fluid scroll choreography that sets brands apart.
+            </p>
+            <ul class="service-deliverables">
+              <li>Interactive 3D</li>
+              <li>Motion Systems</li>
+              <li>60 FPS Canvas</li>
+            </ul>
+          </div>
+
+          <div class="glass-card tilt-card service-card reveal">
+            <div class="service-top">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <path d="M14 17.5h7M17.5 14v7" />
+                </svg>
+              </div>
+              <span class="service-num">03</span>
+            </div>
+            <h3>Web Apps &amp; SaaS Products</h3>
+            <p>
+              Full-stack dashboards, client portals, admin panels, and database-backed workflows
+              structured cleanly with modular code built for growth.
+            </p>
+            <ul class="service-deliverables">
+              <li>SaaS Dashboards</li>
+              <li>Custom Portals</li>
+              <li>Database Architecture</li>
+            </ul>
+          </div>
+
+          <div class="glass-card tilt-card service-card reveal">
+            <div class="service-top">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19h16" />
+                  <path d="M7 15v-4M12 15V7M17 15v-6" />
+                </svg>
+              </div>
+              <span class="service-num">04</span>
+            </div>
+            <h3>Data &amp; BI Dashboards</h3>
+            <p>
+              Clean Power BI reporting, structured datasets, and executive analysis dashboards
+              that transform raw business metrics into clear, actionable decisions.
+            </p>
+            <ul class="service-deliverables">
+              <li>Power BI</li>
+              <li>SQL &amp; Excel</li>
+              <li>Analytics Reporting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Interactive 3D & UI/UX Studio Lab
+         ====================================================================== -->
+    <section class="section" id="craft">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">Interactive Lab</div>
+            <h2 class="section-title">Test the live UI/UX &amp;<br />3D design system.</h2>
+          </div>
+          <p class="section-desc">
+            Every project I deliver combines responsive interaction design with visual polish.
+            Try switching the live theme accent, 3D shading mode, and card tilt depth below.
+          </p>
+        </div>
+
+        <div class="glass-card lab-panel reveal">
+          <div class="lab-controls">
+            <div class="lab-group">
+              <label>Accent Palette <span>Live Theme</span></label>
+              <div class="swatch-row">
+                <button type="button" class="swatch-btn active" data-theme="teal">
+                  <span class="swatch-dot" style="background: #47e3c6;"></span>
+                  Glacial Teal
+                </button>
+                <button type="button" class="swatch-btn" data-theme="gold">
+                  <span class="swatch-dot" style="background: #e8c382;"></span>
+                  Champagne Gold
+                </button>
+                <button type="button" class="swatch-btn" data-theme="arctic">
+                  <span class="swatch-dot" style="background: #6eb6ff;"></span>
+                  Arctic Blue
+                </button>
+              </div>
+            </div>
+
+            <div class="lab-group">
+              <label for="tiltSlider">
+                Card 3D Tilt Depth
+                <span id="tiltValue">8°</span>
+              </label>
+              <input
+                type="range"
+                id="tiltSlider"
+                class="range-slider"
+                min="0"
+                max="16"
+                step="1"
+                value="8"
+              />
+            </div>
+
+            <div class="lab-group">
+              <label>3D Surface Rendering <span>Interactive</span></label>
+              <div class="mode-toggle-group" role="group" aria-label="3D render mode">
+                <button type="button" class="mode-toggle active" data-mode="solid">Fresnel Shaded</button>
+                <button type="button" class="mode-toggle" data-mode="wire">Wireframe Mesh</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-preview-wrap">
+            <canvas id="labCanvas" aria-label="Interactive 3D shading preview"></canvas>
+            <div class="lab-preview-label">
+              <span id="labModeLabel">MODE: FRESNEL SHADED</span>
+              <span>DRAG TO ROTATE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Freelance Process
+         ====================================================================== -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">How We Work</div>
+            <h2 class="section-title">Simple, transparent<br />freelance workflow.</h2>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <div class="glass-card tilt-card process-card reveal">
+            <span class="process-step">STEP 01 · DISCOVER</span>
+            <h3>Scope &amp; Direction</h3>
+            <p>
+              Share your goals, target audience, and reference links. We align on page structure,
+              3D/UI direction, timeline, and deliverables before a single line of code is written.
+            </p>
+          </div>
+
+          <div class="glass-card tilt-card process-card reveal">
+            <span class="process-step">STEP 02 · DESIGN &amp; BUILD</span>
+            <h3>Iterative UI/UX &amp; Code</h3>
+            <p>
+              I craft the responsive interface, interactive motion, 3D visuals, and clean
+              full-stack logic — sharing live preview links so you can review progress easily.
+            </p>
+          </div>
+
+          <div class="glass-card tilt-card process-card reveal">
+            <span class="process-step">STEP 03 · LAUNCH</span>
+            <h3>Polish &amp; Handover</h3>
+            <p>
+              Final testing across devices, performance optimization, deployment support, and
+              clean maintainable code so your team can scale confidently.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Experience & Skills (No Education, No Personal Metadata)
+         ====================================================================== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">Background</div>
+            <h2 class="section-title">Experience &amp;<br />technical stack.</h2>
+          </div>
+        </div>
+
+        <div class="exp-grid">
+          <div class="glass-card panel-pad reveal">
+            <div class="panel-heading">
+              <span>Experience</span>
+              <span class="mono" style="font-size: 0.74rem; color: var(--ink-muted);">INDUSTRY</span>
+            </div>
+
+            <div class="exp-highlights">
+              <div class="exp-highlight-card">
+                <strong>2 Years</strong>
+                <span>Building Websites</span>
+                <p>Responsive business sites, redesigns, and full-stack web applications.</p>
+              </div>
+              <div class="exp-highlight-card">
+                <strong>1 Year</strong>
+                <span>3D Websites</span>
+                <p>Interactive 3D web experiences with modern UI/UX and fluid motion.</p>
+              </div>
+            </div>
+
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-date">Jun 2026 – Aug 2026</div>
+                <h4>Data Analyst Intern</h4>
+                <div class="timeline-company">Sanna Innovations</div>
+                <p>
+                  Collected and organized structured data and prepared clear analytical reports
+                  supporting decisions across the Astra Suite product ecosystem.
+                </p>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-date">Jan 2026 – Mar 2026</div>
+                <h4>Software Developer Intern</h4>
+                <div class="timeline-company">Lintcloud Technologies</div>
+                <p>
+                  Analyzed user requirements, then developed and tested modular code to ship
+                  reliable new application features.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card panel-pad reveal">
+            <div class="panel-heading">
+              <span>Capabilities</span>
+              <span class="mono" style="font-size: 0.74rem; color: var(--ink-muted);">STACK</span>
+            </div>
+
+            <div class="skills-groups">
+              <div class="skill-group">
+                <h4>Development</h4>
+                <div class="skill-pills">
+                  <span class="skill-pill">HTML5</span>
+                  <span class="skill-pill">CSS3</span>
+                  <span class="skill-pill">Bootstrap</span>
+                  <span class="skill-pill">Python</span>
+                  <span class="skill-pill">SQL</span>
+                  <span class="skill-pill">C</span>
+                  <span class="skill-pill">Database Management</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <h4>Design &amp; Data Tools</h4>
+                <div class="skill-pills">
+                  <span class="skill-pill">UI/UX Layout Systems</span>
+                  <span class="skill-pill">Interactive 3D Web</span>
+                  <span class="skill-pill">Power BI</span>
+                  <span class="skill-pill">Microsoft Excel</span>
+                  <span class="skill-pill">Microsoft Word</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <h4>Languages</h4>
+                <div class="skill-pills">
+                  <span class="skill-pill">English (Fluent)</span>
+                  <span class="skill-pill">Telugu (Fluent)</span>
+                  <span class="skill-pill">Tamil (Basic)</span>
+                  <span class="skill-pill">Hindi (Basic)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Contact & Project Inquiry
+         ====================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="glass-card contact-shell reveal">
+          <div class="contact-info">
+            <div class="eyebrow">Let’s Build Together</div>
+            <h2>Have a project in mind? Let’s make it stand out.</h2>
+            <p>
+              Available for freelance business websites, redesigns, interactive 3D builds,
+              SaaS dashboards, and data reporting. Reach out directly by email or send a quick
+              project brief.
+            </p>
+
+            <div class="email-card">
+              <div class="email-card-text">
+                <span>Direct Email</span>
+                <a href="mailto:freelancer05075@gmail.com">freelancer05075@gmail.com</a>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-copy-email>Copy</button>
+            </div>
+
+            <div class="social-row">
+              <a
+                href="https://github.com/ani2005637"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-chip"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                </svg>
+                <span>GitHub · ani2005637</span>
+              </a>
+              <span class="social-chip">
+                <span class="pulse-dot" style="width: 7px; height: 7px;"></span>
+                <span>Remote Worldwide</span>
+              </span>
+            </div>
+          </div>
+
+          <form class="inquiry-form" id="inquiryForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="clientName">Your Name</label>
+                <input id="clientName" type="text" placeholder="Alex Morgan" required />
+              </div>
+              <div class="field">
+                <label for="clientEmail">Your Email</label>
+                <input id="clientEmail" type="email" placeholder="you@company.com" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>What do you need?</label>
+              <div class="service-chips">
+                <button type="button" class="chip-toggle selected" data-service="Business Website">Business Website</button>
+                <button type="button" class="chip-toggle" data-service="3D Website">3D Website</button>
+                <button type="button" class="chip-toggle" data-service="Web App / SaaS">Web App / SaaS</button>
+                <button type="button" class="chip-toggle" data-service="UI/UX Redesign">UI/UX Redesign</button>
+                <button type="button" class="chip-toggle" data-service="Power BI Dashboard">Power BI Dashboard</button>
+                <button type="button" class="chip-toggle" data-service="Others" id="othersChip">Others</button>
+              </div>
+            </div>
+
+            <div class="field other-service-field" id="otherServiceField" hidden>
+              <label for="otherServiceInput">Please specify what you need</label>
+              <input
+                id="otherServiceInput"
+                type="text"
+                placeholder="e.g., E-commerce store, AI chatbot, custom automation..."
+              />
+            </div>
+
+            <!-- Anti-spam honeypot field -->
+            <input type="text" name="_honey" id="formHoney" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="field">
+              <label for="projectTimeline">Target Timeline</label>
+              <select id="projectTimeline">
+                <option value="Flexible">Flexible</option>
+                <option value="ASAP (1–2 weeks)">ASAP (1–2 weeks)</option>
+                <option value="This Month (2–4 weeks)">This Month (2–4 weeks)</option>
+                <option value="1–2 Months">1–2 Months</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="projectDetails">Project Details</label>
+              <textarea
+                id="projectDetails"
+                placeholder="Tell me briefly about your brand, goals, or any reference site you like..."
+              ></textarea>
+            </div>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitBriefBtn">
+                <span id="submitBriefLabel">Send Project Brief</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+              </button>
+              <button type="button" class="btn btn-ghost" id="copyBriefBtn">Copy Brief Text</button>
+            </div>
+            <span class="form-note">
+              Sends directly to <strong>freelancer05075@gmail.com</strong> — no email app required. You can also copy the brief anytime.
+            </span>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       Footer
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <span>ANIRUDH</span>
+      </div>
+
+      <div class="footer-meta">
+        <span>Freelance Web · SaaS · 3D Websites</span>
+        <a href="mailto:freelancer05075@gmail.com">freelancer05075@gmail.com</a>
+        <span>© <span id="year">2026</span> Anirudh</span>
+      </div>
+
+      <a href="#top" class="btn btn-ghost btn-sm">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">Copied to clipboard</span>
+  </div>
+
+  <script src="scene3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
